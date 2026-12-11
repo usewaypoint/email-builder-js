@@ -48,7 +48,7 @@ export default function HeadingSidebarPanel({ data, setData }: HeadingSidebarPan
         <ToggleButton value="h3">H3</ToggleButton>
       </RadioGroupInput>
       <MultiStylePropertyPanel
-        names={['color', 'backgroundColor', 'fontFamily', 'fontWeight', 'textAlign', 'padding']}
+        names={['fontSize', 'color', 'backgroundColor', 'fontFamily', 'fontWeight', 'textAlign', 'padding']}
         value={data.style}
         onChange={(style) => updateData({ ...data, style })}
       />
