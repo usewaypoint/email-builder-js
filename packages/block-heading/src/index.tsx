@@ -74,6 +74,7 @@ export const HeadingPropsSchema = z.object({
       fontFamily: FONT_FAMILY_SCHEMA,
       fontWeight: z.enum(['bold', 'normal']).optional().nullable(),
       textAlign: z.enum(['left', 'center', 'right']).optional().nullable(),
+      fontSize: z.number().gte(0).optional().nullable(),
       padding: PADDING_SCHEMA,
     })
     .optional()
@@ -97,9 +98,10 @@ export function Heading({ props, style }: HeadingProps) {
     textAlign: style?.textAlign ?? undefined,
     margin: 0,
     fontFamily: getFontFamily(style?.fontFamily),
-    fontSize: getFontSize(level),
+    fontSize: style?.fontSize ?? getFontSize(level),
     padding: getPadding(style?.padding),
   };
+  
   switch (level) {
     case 'h1':
       return <h1 style={hStyle}>{text}</h1>;
@@ -110,7 +112,7 @@ export function Heading({ props, style }: HeadingProps) {
   }
 }
 
-function getFontSize(level: 'h1' | 'h2' | 'h3') {
+export function getFontSize(level: 'h1' | 'h2' | 'h3') {
   switch (level) {
     case 'h1':
       return 32;
